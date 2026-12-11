@@ -1,5 +1,10 @@
 # ARS-Codex
 
+**Causal-BK fork:** this distribution adds a focused profile and bounded Linux
+runner for research on erroneous background knowledge and causal-effect
+uncertainty. See [CAUSAL_BK.md](CAUSAL_BK.md) for scope, examples and validation.
+The upstream documentation below remains applicable to the standard workflows.
+
 [![Version](https://img.shields.io/badge/version-v3.24.5%2Bcodex.1-blue)](VERSION)
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/license-CC%20BY--NC%204.0-lightgrey)](https://creativecommons.org/licenses/by-nc/4.0/)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20784820-blue)](https://doi.org/10.5281/zenodo.20784820)

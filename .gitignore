@@ -7,3 +7,8 @@ __pycache__/
 .pytest_cache/
 
 .context/
+
+# Local research inputs and run state are never release artifacts.
+.research-runs/
+.research-local/
+.venv/

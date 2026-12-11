@@ -45,6 +45,17 @@ upstream workflow as a separate skill.
 
 ## Workflow Router
 
+### Causal inference with uncertain background knowledge (fork extension)
+
+For research on erroneous causal background knowledge, effect bounds, or expert
+query policies, read [the causal-BK profile](codex/causal_bk/PROFILE.md) first.
+It supplies domain checks and bounded literature, theory, and experiment-design
+tasks. Use the user's settled research question and existing authorization.
+The profile's batch runner executes one explicit task contract; it does not
+activate the full interactive paper pipeline or grant permission for new work.
+For other research, use the standard router below. Do not load all profile
+references at once.
+
 Apply the routing core before choosing a workflow or dispatching an agent. The
 block is copied from `ars/shared/references/routing_core.md`. Its upstream
 `shared/` references resolve under this package's `ars/` directory. Apply it to
