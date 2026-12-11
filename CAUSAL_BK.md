@@ -2,7 +2,7 @@
 
 This fork adds a focused profile for **causal inference with uncertain background
 knowledge** to ARS-Codex. Upstream base: `d300ddcccb3d0de6ea76c27b41b1c3da775e3d4b`
-(`3.24.5+codex.1`). Profile version: `0.1.0`. Original authorship and the upstream
+(`3.24.5+codex.1`). Profile version: `0.1.1`. Original authorship and the upstream
 CC BY-NC 4.0 license are preserved. The profile, bounded runner and diagnostic
 audit are fork additions; they are not upstream scientific validation claims.
 
@@ -58,6 +58,13 @@ hashes and exact excerpts against explicitly held text; matching text does not
 establish entailment. Theory checks require assumptions and proof artifacts; they
 do not act as a theorem prover. Experiment checks detect missing paired subsets,
 overlapping evaluation seeds and omitted random baselines.
+
+Each `final.json.artifacts` entry must be an individual nonempty file, not a
+directory. Prepared tasks include an exact `python -B .../validate.py` preflight
+command; `-B` keeps runtime snapshots read-only. An executor's custom checker
+cannot replace the controller's validator. If an artifact manifest needs a manual
+repair, preserve the original failed attempt, validate a separate corrected copy,
+and record what changed. Do not relabel the original queue outcome as accepted.
 
 For existing oracle-MEC pilot outputs, the read-only arithmetic audit adds explicit
 empty/nonempty counts, conditional medians, zero-effect strata, Monte Carlo

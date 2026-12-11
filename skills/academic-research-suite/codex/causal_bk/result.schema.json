@@ -3,7 +3,7 @@
   "properties": {
     "status": {"type": "string", "enum": ["completed", "partial", "blocked"]},
     "summary": {"type": "string"},
-    "artifacts": {"type": "array", "items": {"type": "string"}},
+    "artifacts": {"type": "array", "description": "Nonempty regular files relative to the output directory; directories are not accepted.", "items": {"type": "string"}},
     "limitations": {"type": "array", "items": {"type": "string"}}
   },
   "required": ["status", "summary", "artifacts", "limitations"],

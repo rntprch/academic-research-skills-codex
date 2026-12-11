@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import shlex
 import shutil
 import sys
 
@@ -40,7 +41,7 @@ def prepare(output, mode, task, inputs=(), timeout=1800, model='gpt-6-astra', ef
         shutil.copyfile(source, target)
         input_rows.append({'original': str(source), 'snapshot': relative,
                            'sha256': hashlib.sha256(target.read_bytes()).hexdigest()})
-    contract = {'profile': 'causal-bk', 'profile_version': '0.1.0', 'mode': mode,
+    contract = {'profile': 'causal-bk', 'profile_version': '0.1.1', 'mode': mode,
                 'model': model, 'reasoning_effort': effort, 'web_search': web_search,
                 'timeout_seconds': timeout, 'model_task_count': 1,
                 'automatic_retries': False, 'paid_api_fallback': False,
@@ -60,6 +61,11 @@ def prepare(output, mode, task, inputs=(), timeout=1800, model='gpt-6-astra', ef
         'Do not load the complete ARS suite or old event logs. Read only sections needed for the task.',
         f'The hard time limit is {timeout} seconds. Keep useful partial results if access or time is insufficient.',
         'Return the final schema object after saving the mode artifacts. Missing essential user decisions mean blocked.',
+        'In final.json artifacts, list nonempty regular files relative to the output directory, never directory names.',
+        'After saving final.json, run the supplied validator from your output directory: '+shlex.join([
+            sys.executable, '-B', str(output/'code/validate.py'), '--mode', mode, '--output', '.']),
+        'The -B option prevents writes to the frozen runtime. Save any validation receipt in your output directory.',
+        'Custom checks may supplement this validator but cannot replace it. Fix artifact errors before returning.',
         'Store public proof/evidence only, never private model reasoning. Mechanical validation does not certify science.',
     ])+'\n'
     (output/'task_prompt.txt').write_text(prompt, encoding='utf-8')
